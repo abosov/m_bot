@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Евгения, психолог для пар</title>
+<style>
+  /* ДИЗАЙН B «бизнес»: сдержанный и дорогой. Ориентиры: редакционный стиль (Minaa B), Hearth: Refined, Serena (Framer), Lauren Lowe Therapy.
+     Антиква в заголовках, гротеск в тексте, слоновая кость + тёмно-синий + латунь, тонкие линии, много воздуха, без кругов и иллюстраций. */
+  :root {
+    --bg: #f6f3ee; --paper: #fffdf9; --ink: #1b2430; --muted: #5d6570; --line: #ddd6ca;
+    --navy: #1c2b3c; --navy-2: #2c4a66; --brass: #a88a5c; --brass-l: #e9dfcc; --stone: #e7e1d6;
+    --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 var(--sans); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .draft-note { background: #fff3c4; text-align: center; font-size: 13px; padding: 8px; }
+  .draft { background: #fff3c4; padding: 0 4px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--line); }
+  .logo { font: 400 15px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .logo b { font: 500 24px/1 var(--serif); letter-spacing: .04em; text-transform: none; color: var(--ink); margin-right: 6px; }
+  nav ul { list-style: none; display: flex; gap: 36px; margin: 0; padding: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+  nav a { color: var(--ink); text-decoration: none; }
+
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 72px; align-items: center; padding: 80px 0 96px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+  h1 { font-size: clamp(32px, 3.5vw, 46px); max-width: 15em; text-wrap: balance; line-height: 1.06; letter-spacing: -.01em; margin: 0 0 28px; }
+  h1 em, h2 em { font-style: italic; color: var(--navy-2); }
+  .lead { font-size: 18px; color: var(--muted); max-width: 32em; margin: 0 0 36px; }
+  .pills { display: inline-flex; border: 1px solid var(--navy); }
+  .pills span { padding: 13px 26px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--navy); }
+  .pills span.on { background: var(--navy); color: #fff; }
+  .price-line { font-size: 13px; letter-spacing: .08em; color: var(--muted); margin: 16px 0 0; }
+  .motto { margin: 40px 0 0; font: italic 20px/1.3 var(--serif); color: var(--brass); display: flex; align-items: center; gap: 16px; }
+  .motto::before { content: ""; width: 48px; height: 1px; background: var(--brass); }
+
+  .photo { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 430px; justify-self: center; }
+  .photo .frame { position: absolute; inset: 0 0 0 0; transform: translate(18px, 18px); border: 1px solid var(--brass); }
+  .photo .img { position: absolute; inset: 0; overflow: hidden; background: var(--stone); }
+  .photo .img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; filter: saturate(.85); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 0; row-gap: 24px; }
+  .stats div { padding: 0 24px; border-left: 1px solid var(--line); }
+  .stats div:first-child { border-left: 0; padding-left: 0; }
+  .stats b { display: block; font: 400 44px/1.1 var(--serif); color: var(--navy); }
+  .stats span { color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+
+  section { padding: 120px 0 0; }
+  h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.12; margin: 0 0 18px; }
+  .sub { color: var(--muted); max-width: 38em; margin: 0 0 48px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 56px; border-top: 1px solid var(--line); }
+  .card { padding: 36px 32px 36px 0; border-bottom: 1px solid var(--line); }
+  .card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; }
+  .card p { margin: 0; color: var(--muted); }
+  .dot { font: italic 18px/1 var(--serif); color: var(--brass); margin-bottom: 18px; letter-spacing: .06em; }
+
+  .band { background: var(--navy); color: #eef0f3; padding: clamp(40px, 7vw, 88px); margin-top: 120px; }
+  .band h2 { color: #fff; } .band h2 em { color: var(--brass-l); }
+  .band .sub { color: rgba(255,255,255,.72); }
+  .band { position: relative; overflow: hidden; }
+  .band > *:not(.roadmap) { position: relative; z-index: 1; }
+  .roadmap { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .roadmap .route { fill: none; stroke: #3d4a5b; stroke-width: 14; stroke-dasharray: 10 30; stroke-linecap: round; }
+  .roadmap .pt { fill: #3d4a5b; }
+  .roadmap .pt-in { fill: var(--navy); }
+  .roadmap .pole { stroke: #3d4a5b; stroke-width: 10; stroke-linecap: round; }
+  .roadmap .flag { fill: #3d4a5b; stroke: #3d4a5b; stroke-width: 6; stroke-linejoin: round; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px; }
+  .step { border-top: 1px solid var(--brass); padding-top: 24px; }
+  .step small { color: var(--brass-l); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  .step h3 { margin: 10px 0; font-size: 28px; color: #fff; }
+  .step p { margin: 0; color: rgba(255,255,255,.78); font-size: 16px; }
+  .plan { margin-top: 56px; background: var(--paper); color: var(--ink); padding: 32px 40px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; border-left: 3px solid var(--brass); }
+  .plan .badge { width: 48px; display: grid; place-items: center; }
+  .plan p { margin: 0; }
+
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 72px; align-items: center; }
+  .round.art { padding: 0; overflow: hidden; } .round.art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; filter: saturate(.9); }
+  .round { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--stone), #d6cdbf); display: grid; place-items: center; color: var(--muted); font-size: 14px; letter-spacing: .06em; text-align: center; padding: 40px; outline: 1px solid var(--brass); outline-offset: -18px; }
+  ul.check { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  ul.check li { padding: 18px 0 18px 44px; border-bottom: 1px solid var(--line); position: relative; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 32px; width: 24px; height: 1px; background: var(--brass); }
+
+  details { border-bottom: 1px solid var(--line); padding: 26px 0; }
+  #faq h2 { margin-bottom: 32px; } #faq details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; font: 400 23px/1.3 var(--serif); list-style: none; }
+  summary::after { content: "+"; float: right; color: var(--brass); font: 300 28px/1 var(--sans); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 14px 0 0; max-width: 46em; }
+
+  .cta { border: 1px solid var(--navy); padding: clamp(40px, 7vw, 88px); text-align: center; margin-top: 120px; background: var(--paper); }
+  .cta .msg { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 0; max-width: 640px; margin: 32px auto 0; font: italic 20px/1.5 var(--serif); color: var(--navy); }
+  footer { color: var(--muted); font-size: 13px; letter-spacing: .03em; padding: 64px 0 48px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><b>Евгения</b> · психолог для пар</div>
+    <ul><li><a href="#how">Как работаю</a></li><li><a href="#path">План</a></li><li><a href="#between">Между встречами</a></li><li><a href="#faq">Вопросы</a></li></ul>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <h1>Одна ссора тянет за собой другую. <em>Как разорвать этот круг?</em></h1>
+      <p class="lead">Вместе разберёмся, что запускает ваши ссоры и что каждый из вас в них чувствует. Когда это понятно, круг теряет силу, и можно снова говорить друг с другом. Онлайн, в эмоционально-фокусированной терапии (ЭФТ).</p>
+      <div class="pills"><span class="on">Вдвоём</span><span>Индивидуально</span></div>
+      <p class="price-line">60 минут · 5 000 ₽ · по видеосвязи</p>
+      <p class="motto">Понятный план · поддержка между встречами</p>
+    </div>
+    <div class="photo"><div class="frame"></div><div class="img"><img src="img/evgenia.jpg" alt="Евгения, психолог для пар"></div></div>
+  </div>
+
+  <div class="stats">
+    <div><b>2018</b><span>магистр психологии МПГУ, диплом с отличием</span></div>
+    <div><b>3 ступени</b><span>обучения ЭФТ: базовый и продвинутый курсы, «15 шагов к сертификации ICEEFT» (2020–2022)</span></div>
+    <div><b>ICEEFT</b><span>член Международного центра ЭФТ</span></div>
+  </div>
+
+  <section id="how">
+    <h2>Если вы <em>узнаёте себя</em></h2>
+    <p class="sub">Это не значит, что с вами что-то не так. Так бывает у многих пар — и с этим можно работать.</p>
+    <div class="grid3">
+      <div class="card"><div class="dot">01</div><h3>Ссора по сценарию</h3><p>Всё начинается с мелочи и каждый раз заканчивается одинаково — и только хуже.</p></div>
+      <div class="card"><div class="dot">02</div><h3>Один давит, другой молчит</h3><p>Один требует разговора, другой закрывается или уходит. Оба остаются одни.</p></div>
+      <div class="card"><div class="dot">03</div><h3>Живём как соседи</h3><p>Рядом, но тепла и близости стало мало. Непонятно, что с этим делать.</p></div>
+      <div class="card"><div class="dot">04</div><h3>После измены</h3><p>Не получается ни простить, ни отпустить.</p></div>
+      <div class="card"><div class="dot">05</div><h3>Мысли о разводе</h3><p>Хочется понять, всё ли действительно кончено.</p></div>
+      <div class="card"><div class="dot">06</div><h3>Партнёр не готов</h3><p>Можно начать индивидуально — перемены в одном отражаются на обоих.</p></div>
+    </div>
+  </section>
+
+  <div class="band" id="path">
+    <svg class="roadmap" viewBox="0 0 1100 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="route" d="M40 860 C130 820 170 700 260 690 C380 676 400 790 520 760 C640 730 560 530 650 500 C750 467 800 600 890 555 C975 512 905 440 925 385 C940 345 955 330 950 300"/>
+      <circle class="pt" cx="40" cy="860" r="24"/><circle class="pt-in" cx="40" cy="860" r="9"/>
+      <circle class="pt" cx="260" cy="690" r="24"/><circle class="pt-in" cx="260" cy="690" r="9"/>
+      <circle class="pt" cx="520" cy="760" r="24"/><circle class="pt-in" cx="520" cy="760" r="9"/>
+      <circle class="pt" cx="650" cy="500" r="24"/><circle class="pt-in" cx="650" cy="500" r="9"/>
+      <circle class="pt" cx="890" cy="555" r="24"/><circle class="pt-in" cx="890" cy="555" r="9"/>
+      <circle class="pt" cx="950" cy="300" r="28"/><circle class="pt-in" cx="950" cy="300" r="11"/>
+      <line class="pole" x1="950" y1="290" x2="950" y2="160"/>
+      <path class="flag" d="M950 160 C978 148 1002 172 1032 162 C1046 158 1056 160 1060 164 C1052 182 1052 200 1060 220 C1050 214 1040 214 1030 218 C1000 230 978 206 950 218 Z"/>
+    </svg>
+    <h2>Вы будете знать, <em>куда мы идём</em></h2>
+    <p class="sub">В ЭФТ у работы есть понятные этапы. На первой встрече мы вместе сформулируем цель и посмотрим, с какого этапа начинаем.</p>
+    <div class="steps">
+      <div class="step"><small>Этап 1</small><h3>Останавливаем круг</h3><p>Видим, как запускается ваша ссора, и учимся вовремя её замечать. Ссоры становятся реже и короче.</p></div>
+      <div class="step"><small>Этап 2</small><h3>Говорим о главном</h3><p>Учимся говорить о том, что за ссорой: обида, страх, нужда в близости — так, чтобы другой услышал.</p></div>
+      <div class="step"><small>Этап 3</small><h3>Закрепляем</h3><p>Решаете старые больные темы уже по-новому — сами, без помощи психолога.</p></div>
+    </div>
+    <div class="plan">
+      <div class="badge"><svg viewBox="0 0 48 56" width="40" height="46" aria-hidden="true"><g fill="none" stroke="#a88a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 H30 L42 17 V51 H8 Z"/><path d="M30 5 V17 H42"/><line x1="15" y1="27" x2="35" y2="27"/><line x1="15" y1="35" x2="35" y2="35"/><line x1="15" y1="43" x2="28" y2="43"/></g></svg></div>
+      <p><b>После первой встречи — план на одной странице:</b> цель вашими словами, этапы, ориентир по времени и признаки, по которым мы поймём, что движемся. По ходу работы мы вместе подводим промежуточные итоги: смотрим, что изменилось, и решаем, как двигаться дальше.</p>
+    </div>
+  </div>
+
+  <section id="between">
+    <div class="split">
+      <div class="round art"><img src="img/session.jpg" alt="Консультация пары: психолог и пара в кабинете"></div>
+      <div>
+        <h2>И <em>между встречами</em> вы не одни</h2>
+        <p class="sub" style="margin-bottom:20px">Главные изменения происходят не на встрече, а в жизни. Поэтому между встречами я на связи.</p>
+        <ul class="check">
+          <li>После каждой встречи — короткие итоги и одно задание на неделю.</li>
+          <li>В середине недели спрошу, как получилось, — ответить можно в паре строк.</li>
+          <li>Если ссора повторилась — напишите в чат, отвечу в рабочие часы, подробно разберём на встрече.</li>
+          <li>Пара переписывается со мной в общем чате — так я остаюсь на стороне ваших отношений, а не одного из вас.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Почему мне <em>можно доверять</em></h2>
+    <div class="grid2">
+      <div class="card"><h3>Образование</h3><p>МПГУ, магистратура по психологии, диплом с отличием (2018). Базовый и продвинутый курсы ЭФТ (2020–2021). Программа «15 шагов к сертификации в ICEEFT» (2022).</p></div>
+      <div class="card"><h3>Подход с доказательной базой</h3><p>ЭФТ — один из наиболее изученных подходов к работе с парами: в мета-анализах у большинства пар заметно росла удовлетворённость отношениями. Это данные по группам, а не обещание результата.</p></div>
+      <div class="card"><h3>Нейтральность</h3><p>Я не ищу виноватого и не встаю ни на чью сторону. Проблема не в ком-то из вас, а в том, что происходит между вами.</p></div>
+      <div class="card"><h3>Проверено площадкой</h3><p>Документы об образовании проверены Profi.ru.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Частые <em>вопросы</em></h2>
+    <details><summary>Сколько нужно встреч?</summary><p>Это индивидуально. Точное количество мы сможем определить после первой встречи, когда составим план. По ходу работы будем вместе подводить промежуточные итоги и смотреть, есть ли движение.</p></details>
+    <details><summary>Партнёр не хочет идти. Есть ли смысл прийти одной?</summary><p>Да. Когда один человек меняет свою часть круга, меняется и сам круг. Иногда после этого партнёр тоже решает присоединиться.</p></details>
+    <details><summary>Вы будете на чьей-то стороне?</summary><p>Нет. Моя задача — помочь каждому услышать себя и другого.</p></details>
+    <details><summary>Мы почти решили расстаться. Нам подойдёт?</summary><p>Да. Цель может быть не сохранить отношения, а понять, что происходит, и принять решение спокойнее.</p></details>
+    <details><summary>Это конфиденциально?</summary><p>Да. Сказанное остаётся между нами; исключение — прямая угроза жизни.</p></details>
+    <details><summary>Как проходит онлайн-встреча?</summary><p>По видеосвязи. Нужны тихое место и стабильный интернет; паре лучше сидеть рядом перед одним экраном.</p></details>
+  </section>
+
+  <div class="cta">
+    <h2>Как <em>записаться</em></h2>
+    <p class="sub" style="margin:0 auto">Напишите мне в чате той площадки, где вы нашли мою анкету или объявление. В двух словах — что происходит и хотите ли прийти вместе или по отдельности.</p>
+    <div class="msg">«Здравствуйте, Евгения! Мы с мужем часто ссоримся из-за одного и того же. Хотим прийти вместе, удобно по вечерам в будни».</div>
+  </div>
+
+  <footer>Психологическое консультирование, не медицинская помощь. Если сейчас есть угроза жизни вам или кому-то рядом — звоните 112.</footer>
+</div>
+</body>
+</html>
